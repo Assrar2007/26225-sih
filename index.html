@@ -1,161 +1,296 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#17152c" />
-    <title>Aurelia — Study Academy</title>
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <div class="app-shell">
-      <header class="topbar">
-        <button class="brand" id="homeButton" aria-label="Go to home">
-          <span class="brand-mark" aria-hidden="true">
-            <span class="brand-star">✦</span>
-          </span>
-          <span>AURELIA</span>
-        </button>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bharat Quest — a modular tabletop heritage game with a digital companion. SIH problem statement 26225.">
+  <title>Home · Bharat Quest</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-        <div class="topbar-actions">
-          <button class="icon-button" id="soundButton" aria-label="Toggle sound">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M11 5 6.8 8.5H3.5v7h3.3L11 19V5Zm4.1 3.1a5.5 5.5 0 0 1 0 7.8m2.8-10.6a9.4 9.4 0 0 1 0 13.4" />
-            </svg>
-          </button>
-          <button class="profile-button" id="profileButton" aria-label="Open profile">
-            <span class="profile-avatar">MJ</span>
-            <span class="level-pill">Lv. <b id="headerLevel">4</b></span>
-          </button>
+  <header class="topbar">
+    <a class="brand" href="#/home" aria-label="Bharat Quest home">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="34" height="34" rx="6" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="13" cy="13" r="4" fill="currentColor"/><circle cx="27" cy="27" r="4" fill="currentColor"/><path d="M13 13 L27 27" stroke="currentColor" stroke-width="2.5" stroke-dasharray="3 3"/></svg>
+      <span><strong>Bharat Quest</strong><small>Tabletop heritage journeys</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">Menu</button>
+    <nav id="siteNav" class="site-nav" aria-label="Main">
+      <a href="#/home" data-route="home">Home</a>
+      <a href="#/play" data-route="play">Play</a>
+      <a href="#/board" data-route="board">Game Board</a>
+      <a href="#/library" data-route="library">Heritage Library</a>
+      <a href="#/maker" data-route="maker">Maker Lab</a>
+      <a href="#/progress" data-route="progress">Progress</a>
+      <a href="#/rules" data-route="rules">Rules &amp; About</a>
+    </nav>
+  </header>
+
+  <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+
+  <main id="main" tabindex="-1">
+    <!-- HOME -->
+    <section class="view" data-view="home" aria-labelledby="h-home">
+      <div class="hero">
+        <div class="hero-text">
+          <p class="eyebrow">SIH 26225 · Toys &amp; games from our civilisation, history and culture</p>
+          <h1 id="h-home">Travel the routes of Bharat. Earn a seal from every region.</h1>
+          <p class="lede">Bharat Quest is a printable tabletop board game for 1–4 players. Move your pawn along road, river and sea routes, draw a challenge card from the region you reach, and collect regional seals. This web app is the companion: it handles setup, cards, scoring and saved sessions — and lets you play with no physical kit at all.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#/play">Start a new quest</a>
+            <button class="btn" id="homeResume" type="button" hidden>Resume saved game</button>
+            <a class="btn btn-ghost" href="#/maker">See the physical kit</a>
+          </div>
         </div>
-      </header>
+        <figure class="hero-board" aria-label="Preview of the schematic board">
+          <div id="homeBoard"></div>
+          <figcaption>Schematic board — routes and positions are for play, not a geographic map.</figcaption>
+        </figure>
+      </div>
+      <div class="pillars">
+        <article><h2>1 · Travel</h2><p>On your turn move one step along any route line. Every move must follow a printed route.</p></article>
+        <article><h2>2 · Discover</h2><p>Draw a card from the region you reach: history, architecture, science, crafts, languages, trade, traditions and toys.</p></article>
+        <article><h2>3 · Collect</h2><p>Answer correctly to score points and earn that region's seal. Reach the seal goal to win — alone or as a team.</p></article>
+      </div>
+      <p class="honesty">Prototype content: every card names the source a reviewer should check and shows its review status. Nothing in the deck is marked verified yet.</p>
+    </section>
 
-      <main id="mainContent">
-        <section class="home-view" id="homeView">
-          <div class="welcome-row">
-            <div>
-              <p class="eyebrow">WEDNESDAY · 16 OCTOBER</p>
-              <h1>Good morning, Maya.</h1>
+    <!-- PLAY / SETUP -->
+    <section class="view" data-view="play" aria-labelledby="h-play" hidden>
+      <h1 id="h-play">Set up a session</h1>
+      <div id="resumeBox" class="panel resume-box" hidden></div>
+      <div class="setup-grid">
+        <form id="setupForm" class="panel" novalidate>
+          <fieldset>
+            <legend>Players (1–4, nicknames only)</legend>
+            <div id="playerFields"></div>
+            <div class="row">
+              <button type="button" class="btn btn-small" id="addPlayer">Add player</button>
+              <button type="button" class="btn btn-small" id="removePlayer">Remove last player</button>
             </div>
-            <div class="streak-card">
-              <span class="flame" aria-hidden="true">♨</span>
-              <div>
-                <strong id="streakCount">7</strong>
-                <span>day streak</span>
-              </div>
-            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Mode</legend>
+            <label class="choice"><input type="radio" name="mode" value="competitive" checked> <span><strong>Competitive</strong> — first to the seal goal wins; otherwise most seals, then points, after the last round.</span></label>
+            <label class="choice"><input type="radio" name="mode" value="cooperative"> <span><strong>Cooperative</strong> — seals go into one team pool; reach the goal before the rounds run out.</span></label>
+          </fieldset>
+          <div class="field-row">
+            <label>Age / complexity<select name="level" id="levelSelect"></select></label>
+            <label>Session length<select name="length" id="lengthSelect"></select></label>
+            <label>Theme deck<select name="deck" id="deckSelect"></select></label>
           </div>
-
-          <div class="feature-grid">
-            <article class="daily-card">
-              <div class="daily-glow"></div>
-              <div class="planet planet-back"></div>
-              <div class="planet planet-front">
-                <span class="planet-ring"></span>
-                <span class="planet-dot dot-one"></span>
-                <span class="planet-dot dot-two"></span>
-              </div>
-              <span class="status-tag">DAILY QUEST</span>
-              <div class="daily-copy">
-                <p>Interdisciplinary Review</p>
-                <h2>Today's Examination</h2>
-                <div class="reward-row">
-                  <span class="xp-badge">+250 XP</span>
-                  <span class="player-stack" aria-label="12 explorers joined">
-                    <i></i><i></i><i></i>
-                  </span>
-                  <span class="joined-label">12 scholars</span>
-                </div>
-              </div>
-              <button class="play-button" id="dailyButton" aria-label="Play today's challenge">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 7 8 5-8 5V7Z" /></svg>
-              </button>
-            </article>
-
-            <article class="level-card">
-              <div class="level-card-top">
-                <div>
-                  <p class="eyebrow">YOUR JOURNEY</p>
-                  <h2>Level <span id="levelNumber">4</span></h2>
-                </div>
-                <div class="orbit-badge">
-                  <span id="levelInitial">4</span>
-                  <svg viewBox="0 0 80 80" aria-hidden="true">
-                    <circle cx="40" cy="40" r="32" />
-                  </svg>
-                </div>
-              </div>
-              <div class="progress-meta">
-                <span><b id="currentXp">1,840</b> XP</span>
-                <span>2,400 XP</span>
-              </div>
-              <div class="progress-track"><span id="xpBar"></span></div>
-            </article>
+          <p class="hint" id="setupSummary"></p>
+          <div id="setupErrors" class="error" role="alert"></div>
+          <div class="row">
+            <button type="submit" class="btn btn-primary">Begin quest</button>
+            <button type="button" class="btn" id="quickStart">Quick start (2 players, Quick, Scholar)</button>
           </div>
+        </form>
+        <aside class="panel rules-brief" aria-labelledby="h-brief">
+          <h2 id="h-brief">Rules before you begin</h2>
+          <ol>
+            <li>All pawns start at <strong>Central Plateau</strong>. Each player starts with 2 Diya tokens.</li>
+            <li>On your turn, move <strong>exactly one step</strong> along a route line. You cannot stay put or jump.</li>
+            <li>Read the challenge card from the region you reached. Answer once.</li>
+            <li>Correct: score 1 / 2 / 3 points (easy / medium / hard). If you don't yet hold that region's seal, take it.</li>
+            <li>Spend a Diya for facilitator help: two wrong answers are removed, and a correct answer scores 1 point.</li>
+            <li>A correct hard answer without help returns 1 Diya (max 4).</li>
+            <li>The facilitator may skip a card (e.g. a disputed fact). Skips score nothing and the turn passes.</li>
+            <li>The game ends when the seal goal is reached or after the last round.</li>
+          </ol>
+        </aside>
+      </div>
+    </section>
 
-          <section class="category-section">
-            <div class="section-heading">
-              <div>
-                <p class="eyebrow">DISCIPLINES</p>
-                <h2>Continue your studies</h2>
+    <!-- BOARD -->
+    <section class="view" data-view="board" aria-labelledby="h-board" hidden>
+      <h1 id="h-board" class="visually-hidden">Game Board</h1>
+      <div id="boardEmpty" class="panel empty" hidden>
+        <h2>No game in progress</h2>
+        <p>Set up players and a deck to start playing on the board.</p>
+        <a class="btn btn-primary" href="#/play">Set up a game</a>
+      </div>
+      <div id="boardGame" hidden>
+        <div class="turnbar" id="turnbar" aria-live="polite"></div>
+        <div class="board-layout">
+          <div class="board-wrap panel">
+            <div id="gameBoard"></div>
+            <div class="legend" aria-hidden="true"><span class="lg road">Road</span><span class="lg river">River</span><span class="lg sea">Sea lane</span><span class="lg legal">Reachable this turn</span></div>
+          </div>
+          <div class="side">
+            <div class="panel action-panel" id="actionPanel" tabindex="-1" aria-live="polite"></div>
+            <div class="panel" id="scorePanel"></div>
+            <div class="panel controls">
+              <h2>Session</h2>
+              <div class="row wrap">
+                <button class="btn btn-small" id="pauseBtn" type="button">Pause</button>
+                <button class="btn btn-small" id="restartBtn" type="button">Restart</button>
+                <button class="btn btn-small btn-danger" id="endBtn" type="button">End game</button>
               </div>
-              <button class="text-button" id="viewAllButton">View all <span>→</span></button>
+              <p class="hint" id="saveState"></p>
             </div>
-            <div class="category-grid" id="categoryGrid"></div>
-          </section>
-        </section>
-
-        <section class="quiz-view" id="quizView" hidden>
-          <div class="quiz-top">
-            <button class="close-button" id="closeQuiz" aria-label="Exit quiz">×</button>
-            <div class="quiz-progress-wrap">
-              <div class="quiz-progress-meta">
-                <span id="quizCategory">Science</span>
-                <span><b id="questionNumber">1</b> / <span id="questionTotal">5</span></span>
-              </div>
-              <div class="quiz-progress"><span id="quizProgress"></span></div>
-            </div>
-            <div class="timer-ring" id="timerRing">
-              <svg viewBox="0 0 44 44" aria-hidden="true">
-                <circle class="timer-track" cx="22" cy="22" r="18" />
-                <circle class="timer-value" id="timerCircle" cx="22" cy="22" r="18" />
-              </svg>
-              <span id="timerText">20</span>
-            </div>
+            <details class="panel log"><summary>Turn log</summary><ol id="logList"></ol></details>
           </div>
+        </div>
+      </div>
+    </section>
 
-          <div class="question-stage">
-            <div class="question-planet" aria-hidden="true">
-              <span></span>
-            </div>
-            <p class="question-kicker" id="questionKicker">SCIENCE</p>
-            <h2 id="questionText">Loading question…</h2>
-            <div class="answer-grid" id="answerGrid"></div>
-            <button class="next-button" id="nextButton" disabled>Continue <span>→</span></button>
+    <!-- LIBRARY -->
+    <section class="view" data-view="library" aria-labelledby="h-library" hidden>
+      <h1 id="h-library">Heritage Library</h1>
+      <p class="lede">All <span id="libCount"></span> challenge cards in the prototype deck. <strong>Prototype content requiring review:</strong> “source named” means a reviewer should check the named reference; “needs review” means no reliable reference is attached yet or the claim is debated.</p>
+      <div class="panel filters" role="search">
+        <label>Search<input type="search" id="libSearch" placeholder="e.g. stepwell, Tamil, toys"></label>
+        <label>Category<select id="libCategory"></select></label>
+        <label>Region<select id="libRegion"></select></label>
+        <label>Difficulty<select id="libDifficulty"><option value="">Any</option><option value="1">Easy</option><option value="2">Medium</option><option value="3">Hard</option></select></label>
+        <label>Review view<select id="libReview"><option value="">All cards</option><option value="queue">Review queue (needs review or flagged)</option><option value="flagged">Flagged by facilitator</option><option value="source-named">Source named</option><option value="needs-review">Needs review</option></select></label>
+      </div>
+      <p class="hint" id="libResultCount" aria-live="polite"></p>
+      <div id="libList" class="card-grid"></div>
+    </section>
+
+    <!-- MAKER LAB -->
+    <section class="view" data-view="maker" aria-labelledby="h-maker" hidden>
+      <h1 id="h-maker">Maker Lab — build the physical kit</h1>
+      <p class="lede">The core project is a low-cost printed tabletop kit. The web companion is optional at the table; the electronics module below is a <strong>proposal only</strong>.</p>
+      <nav class="subnav" aria-label="Maker Lab sections">
+        <a href="#mk-board">Board</a><a href="#mk-inventory">Inventory</a><a href="#mk-bom">Bill of materials</a><a href="#mk-assembly">Assembly</a><a href="#mk-print">Print &amp; export</a><a href="#mk-electronics">Electronics (proposed)</a>
+      </nav>
+      <div class="panel" id="mk-board">
+        <h2>Board layout</h2>
+        <p>12 location tiles (8 regions) linked by 21 routes. Print at A3, or print the tiles separately and lay them out with route strips so the board is <strong>modular</strong> — new region tiles can be added later.</p>
+        <div id="makerBoard" class="print-board"></div>
+        <div class="table-wrap"><table id="routeTable"><caption>Route list (for cutting route strips)</caption><thead><tr><th scope="col">From</th><th scope="col">To</th><th scope="col">Type</th></tr></thead><tbody></tbody></table></div>
+      </div>
+      <div class="panel" id="mk-inventory">
+        <h2>Kit inventory</h2>
+        <div class="table-wrap"><table id="inventoryTable"><thead><tr><th scope="col">Component</th><th scope="col">Qty</th><th scope="col">Purpose</th></tr></thead><tbody></tbody></table></div>
+      </div>
+      <div class="panel" id="mk-bom">
+        <h2>Bill of materials (low-cost path)</h2>
+        <p class="hint">Prices are not filled in: we have not yet researched reliable current local prices, so each line says “cost to research”.</p>
+        <div class="table-wrap"><table id="bomTable"><thead><tr><th scope="col">Item</th><th scope="col">Qty per kit</th><th scope="col">Notes</th><th scope="col">Unit cost</th></tr></thead><tbody></tbody></table></div>
+      </div>
+      <div class="panel" id="mk-assembly">
+        <h2>Setup &amp; assembly</h2>
+        <ol class="steps">
+          <li>Print the board sheet (A3, or 4 × A4 tiled) on 170–250 gsm card and glue it onto greyboard. Alternatively cut each location as a separate square tile.</li>
+          <li>Print the card sheet double-sided; cut on the guides. Card fronts show prompt and options; backs show answer, explanation, source and review status.</li>
+          <li>Make seal tokens: 8 regions × 4 copies, punched or cut from card. Colour-code and label each with the region name so colour is never the only cue.</li>
+          <li>Make Diya tokens (16) and 4 pawns — bottle caps, clay, or wooden pegs each marked with a letter A–D.</li>
+          <li>Sort cards into regional stacks using the region label on each card back. Keep a “facilitator sheet” of skipped / disputed cards.</li>
+          <li>Setup at the table: pawns on Central Plateau, 2 Diyas each, shuffle region stacks, agree mode and seal goal (Quick 3 · Standard 5 · Grand Tour 7).</li>
+        </ol>
+      </div>
+      <div class="panel" id="mk-print">
+        <h2>Print &amp; export</h2>
+        <p>These open your browser's print dialog with print-ready layouts (choose “Save as PDF” to export).</p>
+        <div class="row wrap">
+          <button class="btn" type="button" id="printBoard">Print board sheet</button>
+          <button class="btn" type="button" id="printCards">Print card sheet</button>
+          <button class="btn" type="button" id="downloadDeck">Download deck (JSON)</button>
+        </div>
+      </div>
+      <div class="panel" id="mk-electronics">
+        <h2>Optional electronics add-on <span class="tag tag-warn">Proposed · simulated · not built</span></h2>
+        <p>A small turn-prompt module could sit beside the board: an <strong>ESP32</strong> dev board, a 0.96″ I²C OLED, four player LEDs and three buttons (Answer A/B/C or Next). The game is fully playable without it. No hardware has been built or tested; there is <strong>no Bluetooth, NFC, RFID or sensor support</strong> in this app.</p>
+        <h3>Proposed message format v1 (JSON, one line per message)</h3>
+        <pre class="code" id="protocolSpec"></pre>
+        <h3>Simulator</h3>
+        <p class="hint">Shows the message the companion app <em>would</em> send for the current saved game, and what the module would display. Nothing is transmitted.</p>
+        <div class="sim">
+          <div class="sim-device" aria-label="Simulated module display">
+            <div class="sim-leds" id="simLeds"></div>
+            <div class="sim-screen" id="simScreen"></div>
           </div>
-        </section>
+          <pre class="code" id="simMessage"></pre>
+        </div>
+      </div>
+    </section>
 
-        <section class="results-view" id="resultsView" hidden>
-          <div class="results-card">
-            <div class="results-stars" aria-hidden="true"><i>✦</i><i>✦</i><i>✦</i></div>
-            <div class="results-orbit">
-              <span class="results-planet"></span>
-            </div>
-            <p class="eyebrow">EXPEDITION COMPLETE</p>
-            <h1 id="resultTitle">Great orbit!</h1>
-            <p id="resultSubtitle">You completed today's challenge.</p>
-            <div class="result-stats">
-              <div><strong id="correctCount">4</strong><span>Correct</span></div>
-              <div><strong id="xpEarned">200</strong><span>XP earned</span></div>
-              <div><strong id="bestStreak">3</strong><span>Best streak</span></div>
-            </div>
-            <button class="primary-button" id="resultsHome">Back to galaxy</button>
-          </div>
-        </section>
-      </main>
-    </div>
+    <!-- PROGRESS -->
+    <section class="view" data-view="progress" aria-labelledby="h-progress" hidden>
+      <h1 id="h-progress">Progress</h1>
+      <p class="lede">Everything here is calculated from sessions saved in this browser. Nothing is sent anywhere.</p>
+      <div id="progressStats" class="stats"></div>
+      <div class="panel">
+        <h2>Sessions</h2>
+        <div id="sessionList"></div>
+      </div>
+      <div class="panel">
+        <h2>Your data</h2>
+        <div class="row wrap">
+          <button class="btn btn-small" id="exportData" type="button">Export save file</button>
+          <label class="btn btn-small file-btn">Import save file<input type="file" id="importData" accept="application/json,.json"></label>
+          <button class="btn btn-small btn-danger" id="resetProgress" type="button">Reset local progress</button>
+        </div>
+        <p class="hint" id="storageStatus"></p>
+      </div>
+    </section>
 
-    <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <script src="app.js"></script>
-  </body>
+    <!-- RULES & ABOUT -->
+    <section class="view" data-view="rules" aria-labelledby="h-rules" hidden>
+      <h1 id="h-rules">Rules &amp; About</h1>
+      <div class="two-col">
+        <div class="panel">
+          <h2>Full rules</h2>
+          <h3>Components</h3>
+          <p>Board (12 locations, 21 routes), challenge cards, 32 seal tokens, 16 Diya tokens, 4 pawns.</p>
+          <h3>Turn</h3>
+          <ol>
+            <li><strong>Move</strong> one step along a road, river or sea route. Moves that don't follow a route are not allowed.</li>
+            <li><strong>Draw</strong> a card from the region you reached (if that stack is empty, draw from any stack).</li>
+            <li><strong>Answer</strong>, optionally spending a Diya for help first. The facilitator may skip the card.</li>
+            <li><strong>Reveal</strong> the answer and read the explanation and source aloud. Update points, seals and Diyas.</li>
+          </ol>
+          <h3>Scoring</h3>
+          <p>Correct answers score 1 / 2 / 3 by difficulty (1 with help). A seal for that region is taken the first time a player (or team, in cooperative mode) answers correctly there. A correct hard answer without help returns a Diya (maximum 4).</p>
+          <h3>Ending</h3>
+          <p><strong>Competitive:</strong> the first player to reach the seal goal wins at once. Otherwise after the last round the player with most seals wins; ties are broken by points; a remaining tie is shared.<br><strong>Cooperative:</strong> the team wins as soon as the shared pool reaches the seal goal; the team loses if the rounds run out first.</p>
+          <table><caption>Session lengths</caption><thead><tr><th scope="col">Length</th><th scope="col">Rounds</th><th scope="col">Seal goal</th></tr></thead><tbody id="lengthRows"></tbody></table>
+        </div>
+        <div class="panel">
+          <h2>About this project</h2>
+          <p>Bharat Quest answers SIH problem statement 26225 (Student Innovation: toys and games based on our civilisation, history and culture). It is a physical game first; this app is a companion and a no-hardware way to play.</p>
+          <h3>Respecting many traditions</h3>
+          <p>Regions on the board are broad play zones, not cultural boundaries. Cards name specific communities and places and note where practices vary. Disputed dates and interpretations are labelled as such.</p>
+          <h3>Source policy</h3>
+          <ul>
+            <li>All prompts are written originally for this project.</li>
+            <li>“Source named” cards cite a public reference to check; they are <strong>not</strong> verified yet.</li>
+            <li>“Needs review” cards lack a reliable reference or deal with debated claims.</li>
+            <li>Facilitators can flag any card in the Heritage Library. Personal notes are stored separately from card facts.</li>
+          </ul>
+          <h3>Implemented vs proposed</h3>
+          <ul>
+            <li><strong>Implemented:</strong> setup, board movement with route checks, challenge flow, scoring, pause/resume/restart/end, local saves, session history, library with flags and notes, printable layouts.</li>
+            <li><strong>Proposed only:</strong> ESP32 turn-prompt module and its message format (simulated in the Maker Lab).</li>
+          </ul>
+          <h3>Privacy</h3>
+          <p>No accounts, no tracking, no network calls. Data stays in this browser's local storage under the key <code>bharatQuest.v1</code>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="confirmDialog" aria-labelledby="confirmTitle">
+    <form method="dialog">
+      <h2 id="confirmTitle"></h2>
+      <p id="confirmText"></p>
+      <div class="row"><button class="btn" value="cancel">Cancel</button><button class="btn btn-primary" value="ok" id="confirmOk">Confirm</button></div>
+    </form>
+  </dialog>
+
+  <div id="printArea" class="print-area" aria-hidden="true"></div>
+
+  <footer class="footer"><p>Bharat Quest prototype · SIH 26225 · Works offline · Content under review</p></footer>
+
+  <script src="js/content.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/board.js"></script>
+  <script src="js/app.js"></script>
+</body>
 </html>
