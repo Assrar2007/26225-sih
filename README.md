@@ -1,71 +1,64 @@
 # Bharat Quest
 
-**SIH Problem Statement 26225 — Student Innovation: toys and games based on our civilisation, history and culture.**
+A printable board game for 1–4 players (ages 8+) about India's history and culture, with a small web app that runs the game for you.
 
-Bharat Quest is a **modular tabletop board game** for 1–4 players (ages 8+). Players travel a schematic, India‑inspired board along road, river and sea routes, draw challenge cards from the region they reach, and collect regional seals. The **physical kit is the core project**; this repository also contains an **offline web companion** that runs setup, cards, scoring and saved sessions, and doubles as a **no‑hardware mode** for demos.
+Built for Smart India Hackathon, problem statement 26225: Student Innovation, toys and games based on our civilisation, history and culture.
 
-> The board is a play diagram. Positions and routes are not geographically accurate.
+**Live demo:** https://assrar2007.github.io/26225-sih/
 
-## Implemented vs proposed
+## Why
 
-| Part | Status |
-|---|---|
-| Web companion: setup, turn engine, route checks, challenge flow, scoring, pause/resume/restart/end, local save, session history | **Implemented & unit-tested** |
-| Heritage Library: search, filters, source/review metadata, facilitator flags, personal notes (stored separately) | **Implemented** |
-| Maker Lab: board layout, route list, inventory, bill of materials, assembly steps, print board/card sheets, deck JSON export | **Implemented** |
-| Printed tabletop kit (board, cards, tokens, pawns) | **Designed; buildable from the print sheets. Not yet play‑tested as a physical kit.** |
-| ESP32 turn‑prompt module (OLED, LEDs, buttons) and `bq/1` message format | **Proposed only.** Simulated in the Maker Lab; no hardware built, no transport implemented. |
-| Bluetooth / NFC / RFID / sensors | **Not implemented, not claimed.** |
-| Bill of material prices | **Cost to research** — no prices are given. |
+Most heritage quizzes are lists of facts. We wanted something a family or a classroom would actually sit down and play: you move a pawn across the country, land in a region, and answer a question about its history, crafts, science or traditions. The physical kit is the main thing. The web app handles setup, cards and scoring, and also lets you play with no kit at all.
 
-## Game rules (summary)
+## What you can do
 
-- **Setup:** pawns on *Central Plateau*; 2 Diya tokens per player. Choose mode, age level (Explorer 8–11 easy cards; Scholar 12–15 easy+medium; Sage 16+ all), length (Quick 5 rounds/3 seals · Standard 8/5 · Grand Tour 12/7) and theme deck.
-- **Turn:** move exactly one step along a route → draw a card from that region (fallback: any card in the deck) → answer → reveal answer, explanation and source.
-- **Scoring:** correct = 1/2/3 points by difficulty; first correct answer in a region gives that region's seal. Facilitator help costs 1 Diya, removes two wrong answers, and a correct answer then scores 1. A correct hard answer without help returns a Diya (max 4). The facilitator may skip a card (no score).
-- **Competitive:** first to the seal goal wins immediately; otherwise after the last round most seals, then points; remaining ties are shared.
-- **Cooperative:** seals go into a team pool; reach the goal before the rounds run out or the team loses.
+- **Play:** set up 1–4 players, pick competitive or cooperative mode, an age level (Explorer 8–11, Scholar 12–15, Sage 16+), a game length and a theme deck, then play turn by turn. Games save automatically and can be paused or resumed.
+- **Game Board:** see the schematic board with its 12 locations and 21 road, river and sea routes.
+- **Heritage Library:** search and filter all 40 challenge cards, see the source each one names and its review status, flag cards and keep private notes.
+- **Maker Lab:** view the inventory, bill of materials and assembly steps, print the board and card sheets, and export the deck as JSON.
+- **Progress:** see past sessions. Totals come only from games you have played.
 
-## Physical kit
+## How the game plays
 
-12 location tiles (8 regions), 21 route strips, 40 challenge cards (front: prompt/options; back: answer, explanation, source, review status), 32 seal tokens (8 regions × 4), 16 Diya tokens, 4 letter‑marked pawns, score sheet, facilitator rule card. Print from **Maker Lab → Print & export** on 170–250 gsm card; mount the board on greyboard or recycled carton. The board is modular: tiles can be laid out separately and new region tiles added.
+- Everyone starts on Central Plateau with 2 Diya tokens.
+- On your turn, move one step along a route, draw a card from the region you reach, and answer it.
+- A correct answer scores 1, 2 or 3 points by difficulty. Your first correct answer in a region earns its seal.
+- Spending a Diya removes two wrong options, but the answer then scores only 1. A correct hard answer without help gives a Diya back (max 4).
+- Competitive: first to the seal goal wins. Cooperative: the team shares seals and must reach the goal before the rounds run out.
 
-### Proposed message format `bq/1` (not implemented)
+Game lengths are Quick (5 rounds, 3 seals), Standard (8, 5) and Grand Tour (12, 7). The board is a play diagram, not a map, so positions and routes are not geographically accurate.
 
-```json
-{"proto":"bq/1","type":"turn","round":2,"player":0,"name":"Asha","at":"Deccan","phase":"challenge","leds":[2,1],"options":4}
-{"proto":"bq/1","type":"button","id":"A"}
+## The physical kit
+
+12 location tiles (8 regions), 21 route strips, 40 challenge cards, 32 seal tokens, 16 Diya tokens, 4 pawns, a score sheet and a facilitator rule card. Print them from **Maker Lab → Print & export** on 170–250 gsm card and mount the board on greyboard or old carton. Tiles are separate, so new regions can be added.
+
+## How it works
+
+Plain HTML, CSS and JavaScript with no framework, no build step and no dependencies. `js/engine.js` holds the game rules as pure functions, `js/content.js` the board and cards, `js/board.js` the SVG board, and `js/app.js` the hash router and UI. Everything is saved in `localStorage` under `bharatQuest.v1`. Corrupt saved data is discarded with a notice, and the game still plays if storage is unavailable. No accounts, analytics or network calls.
+
+## Run locally
+
+```bash
+npm start        # serves on http://127.0.0.1:8080/
+npm test         # Node 18+, uses the built-in node:test runner
 ```
-`type`: `idle | turn | paused | game_over` (companion → module), `button` (module → companion). Proposed transport: USB serial 115200 baud. The app only *generates and displays* the message (`js/board.js#hardwareMessage`).
 
-## Run
+You can also open `index.html` directly in a desktop browser. There is nothing to install.
 
-No build and no network needed.
+## About the card content
 
-- `npm start` (or `node scripts/serve.js 8080`) then open http://127.0.0.1:8080/ — or open `index.html` directly in a desktop browser.
-- Tests (Node 18+): `npm test` (uses the built‑in `node:test` runner; no dependencies).
+Every card was written for this project. Each one either names a public reference a reviewer can check (for example a UNESCO World Heritage entry or the GI Registry) or is marked `needs-review` when no reference is attached or the claim is debated. Naming a source is not the same as verifying it, and no card is marked verified yet. A facilitator should check the cards before classroom or competition use.
 
-## Code layout
+## Status and limits
 
-| File | Responsibility |
-|---|---|
-| `js/content.js` | Board nodes, routes, regions, categories, decks, challenge cards (+ source policy) |
-| `js/engine.js` | Pure game rules: setup validation, legal moves, draws, answers, help/skip, turns, outcomes, summaries, state validation |
-| `js/storage.js` | Namespaced localStorage (`bharatQuest.v1`), sanitising of malformed data, import/export |
-| `js/board.js` | SVG board renderer (DOM APIs only) and simulated hardware message |
-| `js/app.js` | Hash router and UI for the 7 sections; all user text via `textContent` |
-| `tests/game.test.js` | Route legality, turns, scoring, completion, persistence, malformed data |
+- The web companion is done and unit-tested.
+- The printed kit is designed and can be built from the print sheets, but has not been play-tested as a physical game.
+- An ESP32 turn-prompt module (OLED, LEDs, buttons) and a `bq/1` message format are proposed only. The Maker Lab shows the messages the app would send; no hardware or serial connection exists.
+- Bluetooth, NFC, RFID and sensors are not implemented.
+- The bill of materials has no prices yet.
 
-## Data handling
+## Author
 
-- Everything is stored locally under `bharatQuest.v1`. The old Aurelia key `orbitState` and its preset XP/streak are **never read**.
-- First run shows empty progress; all totals are derived from saved session summaries. *Reset local progress* clears sessions and the active game.
-- Corrupt or tampered data is discarded with a notice; if storage is unavailable the game still plays (without saving).
-- No accounts, analytics, cloud services or paid APIs.
+Mohammed Assrarullah ([@Assrar2007](https://github.com/Assrar2007)), B.Tech AI & Data Science, BSA Crescent Institute, Chennai.
 
-## Source policy
-
-- All prompts are written originally for this project.
-- `source-named`: a public reference (e.g. a UNESCO World Heritage List entry, the GI Registry, a state government page) is named for a reviewer to check. **This is not a verification claim.**
-- `needs-review`: no reliable reference attached yet, or the claim is debated (e.g. Lothal dockyard interpretation, origins of chaturanga).
-- No card is marked verified. Before classroom or competition use, a facilitator should check each card against its named source and flag corrections in the Heritage Library.
+License: not yet chosen (`UNLICENSED` in `package.json`).
